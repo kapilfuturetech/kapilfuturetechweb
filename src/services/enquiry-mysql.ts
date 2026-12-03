@@ -12,7 +12,7 @@ export class MysqlEnquiryError extends Error {
 function getPool() {
   if (pool) return pool;
 
-  const host = process.env.MYSQL_HOST?.trim() || "localhost";
+  const host = process.env.MYSQL_HOST?.trim() || "127.0.0.1";
   const port = Number(process.env.MYSQL_PORT?.trim() || 3306);
   const database = process.env.MYSQL_DATABASE?.trim();
   const user = process.env.MYSQL_USER?.trim();

@@ -11,7 +11,7 @@ import { MysqlEnquiryError, saveMysqlEnquiry } from "@/services/enquiry-mysql";
 
 const mysqlDiagnostics: Record<string, string> = {
   MYSQL_CONFIG: "Check the MySQL database name, user, password and port in the server environment.",
-  ECONNREFUSED: "MySQL refused the connection. If you are developing locally, localhost refers to this computer.",
+  ECONNREFUSED: "MySQL refused the connection. Make sure MySQL is running at MYSQL_HOST and MYSQL_PORT. For a hosted database, use the database server's hostname when running the app on your computer.",
   ENOTFOUND: "The MySQL host could not be resolved. Check MYSQL_HOST.",
   ETIMEDOUT: "The MySQL connection timed out. Check the host, port, and database access settings.",
   ER_ACCESS_DENIED_ERROR: "MySQL rejected the login. Check the database user, password, and allowed hosts.",

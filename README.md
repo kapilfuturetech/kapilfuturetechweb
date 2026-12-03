@@ -45,7 +45,9 @@ ALTER TABLE `websiteenquries`
   ADD UNIQUE KEY `websiteenquries_enquiry_id_unique` (`enquiry_id`);
 ```
 
-Set `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` to the database credentials. Set `MYSQL_HOST` and `MYSQL_PORT` if the database uses a different address from the defaults `localhost` and `3306`. The database user needs access to the table for duplicate-safe inserts. Keep these settings in the server environment.
+In hPanel, set `MYSQL_HOST=127.0.0.1` and `MYSQL_PORT=3306` when the Node.js app and database run on the same Hostinger server. Set `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` to the database credentials. The database user needs access to the table for duplicate-safe inserts. Save the server environment variables and redeploy the app. [Hostinger Node.js MySQL guide](https://www.hostinger.com/support/connecting-a-hostinger-mysql-database-to-a-node-js-application/)
+
+For local development, use `MYSQL_HOST=127.0.0.1` in `.env.local` if MySQL is running on your computer. To use Hostinger MySQL from your computer, allow your public IP in the database's **External connections** settings and set `MYSQL_HOST` to the hostname shown there. Restart `npm run dev` after changing `.env.local`. [Hostinger remote MySQL guide](https://www.hostinger.com/support/1583546-how-to-set-up-remote-mysql-access-in-hostinger/)
 
 After deployment, submit a test enquiry and check the `websiteenquries` table in phpMyAdmin. In `both` mode, also check the **Website enquiries** tab in Google Sheets. The app writes to MySQL first and confirms success after both writes. An unchanged retry after a temporary failure uses the same submission ID in both destinations. This covers contact, product, and brochure forms.
 
