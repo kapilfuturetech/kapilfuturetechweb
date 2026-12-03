@@ -1,0 +1,373 @@
+.page {
+  flex: 1;
+  background: #f5f7fc;
+  color: #17202a;
+}
+
+.page > div {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid #3154a5;
+  outline-offset: 3px;
+}
+
+.breadcrumb,
+.jumpLinks,
+.actions,
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem 1rem;
+}
+
+.breadcrumb {
+  padding-block: 1rem;
+  color: #46556b;
+  font-size: .82rem;
+}
+
+.breadcrumb a::after {
+  content: "/";
+  margin-left: 1rem;
+  color: #8492ad;
+}
+
+.breadcrumb a:hover,
+.jumpLinks a:hover,
+.sectionHeader a:hover,
+.source:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+  padding-block: 1rem 2rem;
+}
+
+.media,
+.thumbnail {
+  position: relative;
+  background: #eaf0fc;
+  overflow: hidden;
+  border-radius: .55rem;
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+  border: 1px solid #dce5f5;
+}
+
+.media img,
+.thumbnail img {
+  object-fit: contain;
+  padding: .75rem;
+}
+
+.media video,
+.modelViewer,
+.modelViewer > model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media video {
+  object-fit: contain;
+  background: #000;
+}
+
+.modelPoster {
+  background: #eaf0fc;
+  pointer-events: none;
+}
+
+.media video,
+.modelViewer {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaChoices {
+  display: flex;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+
+.mediaChoices button {
+  display: grid;
+  gap: .25rem;
+  flex: 0 1 7rem;
+  min-width: 0;
+  padding: .25rem;
+  border: 1px solid #dce5f5;
+  border-radius: .5rem;
+  background: white;
+  color: #34425c;
+  font-size: .8rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.mediaChoices button:hover,
+.mediaChoices button[aria-pressed="true"] {
+  border-color: #3154a5;
+  color: #243b80;
+}
+
+.mediaChoices button[aria-pressed="true"] {
+  background: #eaf0fc;
+  box-shadow: inset 0 0 0 1px #3154a5;
+}
+
+.mediaPreview {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: .3rem;
+  background: #eaf0fc;
+}
+
+.mediaPreview img {
+  object-fit: contain;
+}
+
+.mediaBadge,
+.mediaError {
+  position: absolute;
+  color: white;
+  background: #17202a;
+}
+
+.mediaBadge {
+  right: .25rem;
+  bottom: .25rem;
+  padding: .1rem .35rem;
+  border-radius: .25rem;
+  font-size: .7rem;
+}
+
+.mediaError {
+  inset: auto .75rem .75rem;
+  margin: 0;
+  padding: .65rem .85rem;
+  border-radius: .35rem;
+}
+
+.category {
+  color: #354e88;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-block: .35rem .65rem;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.description,
+.card p,
+.dialogIntro {
+  color: #46556b;
+  line-height: 1.6;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.features li {
+  background: #eaf0fc;
+  border-radius: .3rem;
+  padding: .4rem .65rem;
+  color: #15265e;
+  font-size: .85rem;
+}
+
+.actions {
+  margin-top: 1.4rem;
+}
+
+.primary,
+.secondary {
+  padding: .7rem .95rem;
+  border: 1px solid #15265e;
+  border-radius: .35rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.primary,
+.jumpLinks,
+.table thead {
+  background: #15265e;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #243b80;
+}
+
+.secondary {
+  cursor: pointer;
+  background: #fff;
+  color: #15265e;
+}
+
+.secondary:hover {
+  background: #eaf0fc;
+}
+
+.jumpLinks {
+  padding: .85rem 1rem;
+  border-radius: .4rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.section {
+  margin-block: clamp(2.2rem, 5vw, 4rem);
+}
+
+.section h2,
+.dialogHeader h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.capabilities,
+.applicationList,
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  border: 1px solid #dce5f5;
+  border-radius: .55rem;
+  background: #fff;
+  padding: 1rem;
+}
+
+.card h3 {
+  font-weight: 700;
+}
+
+.card p {
+  margin-top: .35rem;
+  font-size: .9rem;
+}
+
+.related a:hover {
+  border-color: #3154a5;
+}
+
+.thumbnail {
+  aspect-ratio: 16 / 9;
+  margin-bottom: .75rem;
+}
+
+.sectionHeader {
+  justify-content: space-between;
+}
+
+.sectionHeader a,
+.source {
+  color: #243b80;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.source {
+  display: inline-block;
+  margin-top: .75rem;
+}
+
+.tableWrap {
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid #dce5f5;
+  border-radius: .45rem;
+}
+
+.table {
+  width: 100%;
+  font-size: .9rem;
+  text-align: left;
+}
+
+.table :is(th, td) {
+  padding: .65rem clamp(.65rem, 2vw, 1.15rem);
+}
+
+.table tbody tr:nth-child(odd) {
+  background: #fff;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #eaf0fc;
+}
+
+.brochureDialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid #dce5f5;
+  border-radius: .65rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background: #fff;
+  color: #17202a;
+}
+
+.brochureDialog::backdrop {
+  background: #17202a9c;
+}
+
+.dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.dialogHeader button {
+  flex: 0 0 2.5rem;
+  min-height: 2.5rem;
+  border-radius: .35rem;
+  background: #eaf0fc;
+  color: #15265e;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.dialogIntro {
+  margin-block: .5rem 1rem;
+}
+
+.enquiryForm {
+  max-width: 44rem;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

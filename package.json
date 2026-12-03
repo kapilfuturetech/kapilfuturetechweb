@@ -6,9 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:enquiries": "node --test tests/enquiries.test.mjs",
+    "load:enquiries": "node scripts/load-test-enquiries.mjs"
   },
   "dependencies": {
+    "@google/model-viewer": "4.4.0",
+    "@vercel/queue": "^0.11.1",
+    "bootstrap": "5.3.9",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -22,5 +27,10 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@vercel/queue": {
+      "minimatch": "11.0.1"
+    }
   }
 }

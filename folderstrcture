@@ -1,0 +1,246 @@
+kapil-future-tech/
+│
+├── public/
+│   ├── favicon.ico
+│   ├── logo.svg
+│   └── images/
+│       ├── home/
+│       │   ├── hero/
+│       │   ├── hardware/
+│       │   ├── software/
+│       │   ├── manufacturing/
+│       │   └── testimonials/
+│       │
+│       ├── gallery/
+│       │   ├── smt-assembly/
+│       │   ├── field-testing/
+│       │   ├── rf-testing/
+│       │   ├── hil-testing/
+│       │   └── events/
+│       │
+│       └── products/
+│           ├── fc-v7/
+│           ├── agri-v7/
+│           ├── gps-rtk/
+│           └── accessories/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   ├── favicon.ico
+│   │   ├── robots.ts
+│   │   ├── sitemap.ts
+│   │   │
+│   │   ├── gallery/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── products/
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx
+│   │   │
+│   │   └── api/
+│   │       └── contact/
+│   │           └── route.ts
+│   │
+│   ├── screens/
+│   │   │
+│   │   ├── home/
+│   │   │   └── HomeScreen.tsx
+│   │   │
+│   │   ├── gallery/
+│   │   │   └── GalleryScreen.tsx
+│   │   │
+│   │   └── products/
+│   │       └── ProductDetailsScreen.tsx
+│   │
+│   ├── sections/
+│   │   │
+│   │   ├── home/
+│   │   │   ├── hero/
+│   │   │   │   └── HeroSection.tsx
+│   │   │   │
+│   │   │   ├── reliability/
+│   │   │   │   └── ReliabilitySection.tsx
+│   │   │   │
+│   │   │   ├── hardware/
+│   │   │   │   └── HardwareCatalogSection.tsx
+│   │   │   │
+│   │   │   ├── software/
+│   │   │   │   └── SoftwareCatalogSection.tsx
+│   │   │   │
+│   │   │   ├── ready-to-fly/
+│   │   │   │   └── ReadyToFlySection.tsx
+│   │   │   │
+│   │   │   ├── manufacturing/
+│   │   │   │   └── ManufacturingSection.tsx
+│   │   │   │
+│   │   │   ├── mission-vision/
+│   │   │   │   └── MissionVisionSection.tsx
+│   │   │   │
+│   │   │   ├── testimonials/
+│   │   │   │   └── TestimonialsSection.tsx
+│   │   │   │
+│   │   │   └── contact/
+│   │   │       └── ContactSection.tsx
+│   │   │
+│   │   ├── gallery/
+│   │   │   ├── gallery-hero/
+│   │   │   │   └── GalleryHeroSection.tsx
+│   │   │   │
+│   │   │   ├── gallery-filters/
+│   │   │   │   └── GalleryFilterSection.tsx
+│   │   │   │
+│   │   │   └── gallery-grid/
+│   │   │       └── GalleryGridSection.tsx
+│   │   │
+│   │   └── products/
+│   │       ├── product-hero/
+│   │       │   └── ProductHeroSection.tsx
+│   │       │
+│   │       ├── product-overview/
+│   │       │   └── ProductOverviewSection.tsx
+│   │       │
+│   │       ├── specifications/
+│   │       │   └── SpecificationsSection.tsx
+│   │       │
+│   │       ├── features/
+│   │       │   └── ProductFeaturesSection.tsx
+│   │       │
+│   │       └── enquiry/
+│   │           └── ProductEnquirySection.tsx
+│   │
+│   ├── components/
+│   │   │
+│   │   ├── common/
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── Button.tsx
+│   │   │   ├── SectionHeading.tsx
+│   │   │   └── Container.tsx
+│   │   │
+│   │   ├── home/
+│   │   │   ├── hero/
+│   │   │   │   ├── HeroBadge.tsx
+│   │   │   │   ├── HeroContent.tsx
+│   │   │   │   ├── HeroStats.tsx
+│   │   │   │   └── FeaturedProductCarousel.tsx
+│   │   │   │
+│   │   │   ├── reliability/
+│   │   │   │   ├── ReliabilityCard.tsx
+│   │   │   │   └── MetricCard.tsx
+│   │   │   │
+│   │   │   ├── hardware/
+│   │   │   │   ├── HardwareCard.tsx
+│   │   │   │   └── HardwareSpecifications.tsx
+│   │   │   │
+│   │   │   ├── software/
+│   │   │   │   └── SoftwareCard.tsx
+│   │   │   │
+│   │   │   ├── manufacturing/
+│   │   │   │   └── GalleryPreviewCard.tsx
+│   │   │   │
+│   │   │   ├── mission-vision/
+│   │   │   │   └── MissionVisionCard.tsx
+│   │   │   │
+│   │   │   ├── testimonials/
+│   │   │   │   └── TestimonialCard.tsx
+│   │   │   │
+│   │   │   └── contact/
+│   │   │       ├── ContactForm.tsx
+│   │   │       └── LocationMap.tsx
+│   │   │
+│   │   ├── gallery/
+│   │   │   ├── GalleryCard.tsx
+│   │   │   ├── GalleryFilter.tsx
+│   │   │   ├── GalleryLightbox.tsx
+│   │   │   └── GalleryPagination.tsx
+│   │   │
+│   │   └── products/
+│   │       ├── ProductImageGallery.tsx
+│   │       ├── ProductSpecificationTable.tsx
+│   │       ├── ProductFeatureCard.tsx
+│   │       └── ProductEnquiryForm.tsx
+│   │
+│   ├── styles/
+│   │   │
+│   │   ├── home/
+│   │   │   ├── hero/
+│   │   │   │   └── hero.module.css
+│   │   │   ├── reliability/
+│   │   │   │   └── reliability.module.css
+│   │   │   ├── hardware/
+│   │   │   │   └── hardware.module.css
+│   │   │   ├── software/
+│   │   │   │   └── software.module.css
+│   │   │   ├── manufacturing/
+│   │   │   │   └── manufacturing.module.css
+│   │   │   ├── mission-vision/
+│   │   │   │   └── mission-vision.module.css
+│   │   │   ├── testimonials/
+│   │   │   │   └── testimonials.module.css
+│   │   │   └── contact/
+│   │   │       └── contact.module.css
+│   │   │
+│   │   ├── gallery/
+│   │   │   ├── gallery-hero/
+│   │   │   │   └── gallery-hero.module.css
+│   │   │   ├── gallery-filters/
+│   │   │   │   └── gallery-filters.module.css
+│   │   │   └── gallery-grid/
+│   │   │       └── gallery-grid.module.css
+│   │   │
+│   │   ├── products/
+│   │   │   ├── product-hero/
+│   │   │   │   └── product-hero.module.css
+│   │   │   ├── product-overview/
+│   │   │   │   └── product-overview.module.css
+│   │   │   └── specifications/
+│   │   │       └── specifications.module.css
+│   │   │
+│   │   └── common/
+│   │       ├── navbar.module.css
+│   │       └── footer.module.css
+│   │
+│   ├── data/
+│   │   ├── home/
+│   │   │   ├── reliability.ts
+│   │   │   ├── testimonials.ts
+│   │   │   └── mission-vision.ts
+│   │   │
+│   │   ├── products/
+│   │   │   ├── hardware-products.ts
+│   │   │   ├── software-products.ts
+│   │   │   └── product-specifications.ts
+│   │   │
+│   │   └── gallery/
+│   │       └── gallery-images.ts
+│   │
+│   ├── hooks/
+│   │   ├── use-gallery.ts
+│   │   └── use-contact-form.ts
+│   │
+│   ├── services/
+│   │   └── contact.service.ts
+│   │
+│   ├── types/
+│   │   ├── product.types.ts
+│   │   ├── gallery.types.ts
+│   │   └── contact.types.ts
+│   │
+│   ├── lib/
+│   │   ├── utils.ts
+│   │   └── validations.ts
+│   │
+│   └── config/
+│       └── site.ts
+│
+├── .env.local
+├── .env.example
+├── .gitignore
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── README.md

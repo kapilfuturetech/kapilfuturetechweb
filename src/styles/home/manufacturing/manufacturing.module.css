@@ -1,0 +1,72 @@
+.card {
+  overflow: hidden;
+  border-radius: .55rem;
+  background: #fff;
+  box-shadow: 0 2px 4px #15265e16;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #dce7fa;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.scrollArea {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: .25rem 1rem;
+}
+
+.scrollArea::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollArea:focus-visible {
+  outline: 2px solid #3154a5;
+  outline-offset: 4px;
+}
+
+.strip {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 25rem);
+  gap: clamp(.75rem, 1.6vw, 1.25rem);
+}
+
+.strip li {
+  min-width: 0;
+}
+
+.strip .card {
+  border: 1px solid #c9d7f1;
+  border-radius: 1rem;
+  box-shadow: 0 8px 18px #15265e19;
+}
+
+.strip .media {
+  height: clamp(15rem, 33vw, 24rem);
+  aspect-ratio: auto;
+  background: radial-gradient(ellipse at 50% 35%, #f8fbff, #dce7fa 75%);
+}
+
+.strip img[src^="/images/"] {
+  object-fit: contain;
+  padding: clamp(.85rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 768px) {
+  .strip {
+    grid-auto-columns: minmax(18rem, 36%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repeat {
+    display: none;
+  }
+}

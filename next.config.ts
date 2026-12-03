@@ -7,9 +7,19 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  serverExternalPackages: ["@vercel/queue"],
+  async headers() {
+    return [
+      {
+        source: "/glb/:name.:version([a-f0-9]{12}).glb",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   turbopack: {
     rules: {
-      "*.css": {
+      // Tailwind is imported by the global stylesheet only.
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

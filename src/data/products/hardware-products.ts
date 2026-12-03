@@ -1,0 +1,12 @@
+import { brochureProducts } from "./brochure-products";
+
+export const hardwareProducts = [
+  { slug: "agri-v7-combo", name: "KFT Agri-V7 Combo", image: "/images/home/hero/agriv7.png", description: "Flight management system for precision agriculture and automated crop spraying.", features: ["Redundant sensors", "Multi-GNSS navigation"] },
+  { slug: "fc-v7-combo", name: "KFT FC-V7 Combo", image: "/images/home/hero/fcv7.jpeg", description: "Integrated flight management system for professional UAV platforms.", features: ["Integrated flight management"] },
+  brochureProducts["agri-v7"],
+  brochureProducts["fc-v7"],
+  brochureProducts["gps-rtk"],
+  { slug: "power-module", name: "KFT Power Module", image: "/images/home/hardware/powerModule.png", description: "Regulated power distribution for flight electronics and onboard accessories.", features: ["5.5 V regulated output", "3S–22S input"] },
+  brochureProducts["current-sensor"],
+  brochureProducts.led,
+];

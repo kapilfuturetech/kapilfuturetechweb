@@ -1,0 +1,77 @@
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.shortcuts a {
+  border: 1px solid #c9d7f1;
+  border-radius: .45rem;
+  padding: .55rem .8rem;
+  background: #f5f8ff;
+  color: #15265e;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.shortcuts a:hover {
+  background: #eaf0fc;
+}
+
+.sectionHeader {
+  margin-bottom: 1.2rem;
+}
+
+.sectionHeader h2 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.sectionHeader p {
+  max-width: 60ch;
+  margin-top: .5rem;
+  line-height: 1.55;
+}
+
+.hardware .sectionHeader p {
+  color: #46556b;
+}
+
+.featured,
+.components,
+.softwareGrid {
+  display: grid;
+  gap: clamp(.8rem, 2vw, 1.25rem);
+}
+
+.components {
+  margin-top: clamp(.8rem, 2vw, 1.25rem);
+}
+
+.software {
+  padding: clamp(1rem, 4vw, 2.75rem);
+  border-radius: .9rem;
+  background: radial-gradient(ellipse at top right, #294884, #142449 70%);
+  color: #fff;
+}
+
+.software .sectionHeader p {
+  color: #dee8fa;
+}
+
+@media (min-width: 576px) {
+  .featured,
+  .components,
+  .softwareGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .components {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,56 @@
+.section {
+  --section-accent: #15265e;
+  --section-muted: #46556b;
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2.5rem);
+  color: #17202a;
+  background: #fff;
+}
+
+.tinted {
+  background: #eaf0fc;
+}
+
+.heading {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.intro {
+  max-width: 65ch;
+  margin-top: .6rem;
+  color: var(--section-muted);
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--section-accent);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .35rem;
+  background: var(--section-accent);
+  color: white;
+  padding: .75rem 1rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #243b80;
+}
+
+.section :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid #3154a5;
+  outline-offset: 3px;
+}

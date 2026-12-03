@@ -1,0 +1,133 @@
+.section {
+  background: #f2f6fd;
+  color: #15265e;
+  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.heading {
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.heading h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.layout,
+.metrics {
+  display: grid;
+  gap: .9rem;
+}
+
+.company,
+.metric {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: .85rem;
+}
+
+.company {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 100%, #35548b, transparent 65%),
+    #142449;
+}
+
+.companyCopy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 4vw, 2.7rem);
+  padding-bottom: 0;
+}
+
+.origin,
+.label {
+  text-transform: uppercase;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.origin {
+  color: #b8d0ff;
+}
+
+.company h3 {
+  margin-block: .65rem .7rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 46ch;
+  color: #e0e8f7;
+  line-height: 1.6;
+}
+
+.visual {
+  position: relative;
+  flex: 1;
+  min-height: clamp(12rem, 24vw, 19rem);
+}
+
+.visual img {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: .85rem clamp(1rem, 3vw, 2rem) 0;
+}
+
+.metrics {
+  margin: 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .7rem;
+  padding: clamp(1.2rem, 2.7vw, 1.9rem);
+  border: 1px solid #c9d7f1;
+  border-top: 3px solid #8ea7d4;
+  background: #fff;
+  box-shadow: 0 6px 18px #15265e0b;
+}
+
+.label {
+  color: #46556b;
+}
+
+.metricBody p {
+  margin-top: .5rem;
+  color: #46556b;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.metricTitle {
+  font-size: clamp(1.28rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+@media (min-width: 576px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics {
+    grid-auto-rows: 1fr;
+  }
+}

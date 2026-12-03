@@ -29,8 +29,49 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Hostinger
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In Hostinger hPanel, create a **Web App** and import the project. Use the **Next.js** preset, Node.js **24.x**, and npm. Set the root directory to the folder containing this project's `package.json` and use `npm run build` as the build command. The contact form uses a server-side API route, so deploy it as a Node.js web app. [Hostinger deployment guide](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In hPanel’s environment variables, set `SITE_URL` to your public HTTPS domain, add `GOOGLE_ENQUIRY_URL` and `GOOGLE_ENQUIRY_SECRET` from the Google setup below, and set `ENQUIRY_ENVIRONMENT=production` and `ENQUIRY_DELIVERY_MODE=direct`. Direct mode sends enquiries to Google Apps Script during the request and confirms success after Google acknowledges the write. After deployment, submit a test enquiry and confirm it appears in the **Website enquiries** tab. [Hostinger environment variable guide](https://www.hostinger.com/support/how-to-add-environment-variables-during-node-js-application-deployment/)
+
+## Enquiries and Google Sheets
+
+Google Sheets is the permanent destination. The existing Google Form and its response history stay intact. Website enquiries are written to the **Website enquiries** tab in that same spreadsheet. These writes do not fire Google Form submit triggers.
+
+### Set up Google
+
+1. Copy the current [google-enquiries.gs](scripts/google-enquiries.gs) into the existing Apps Script project.
+2. Keep the existing Script properties and run `setupEnquiries` if setup has not completed. Set `ENQUIRY_DESTINATION_ENVIRONMENT=production` in Script properties and run `setupEnquiryDelivery`. The execution log prints the delivery tab URL.
+3. Deploy the script as a web app that executes as the owner and allows access to **Anyone**. The shared secret authenticates requests. For an existing deployment, use **Manage deployments → Edit → New version** to preserve the `/exec` URL.
+4. Set the same `GOOGLE_ENQUIRY_SECRET` and full `GOOGLE_ENQUIRY_URL` on the Next.js server. Quote secrets containing `#` in `.env.local` and escape dollar signs as `\$`.
+
+### Local development
+
+Run `npm ci`, then `npm run dev`. With Google configured, localhost writes directly to the Sheet and confirms success after Google acknowledges the write. To use a file for local testing, leave both Google variables blank or set `ENQUIRY_LOCAL_TEST=1`. The dev-only file mode saves under `.local/enquiries.jsonl` and never calls Google. Run `npm run test:enquiries` to test without hosted credentials.
+
+### Optional Vercel queue delivery
+
+Production on Vercel defaults to Vercel Queues. The endpoint validates each enquiry and returns success after Vercel accepts the durable queue message. The scheduled worker reads those temporary messages and writes them to Google. Vercel OIDC authenticates the queue calls. No database configuration is required. Queue messages can be retained for up to seven days, including failed deliveries. The included per-minute Vercel cron requires Pro or Enterprise. [Vercel Queues](https://vercel.com/docs/queues) · [Vercel cron limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing)
+
+| Server variable | Purpose |
+| --- | --- |
+| `GOOGLE_ENQUIRY_URL` | Google Apps Script web app HTTPS `/exec` URL |
+| `GOOGLE_ENQUIRY_SECRET` | Exact value in the script’s properties |
+| `ENQUIRY_DELIVERY_MODE` | Optional `direct` or `queue` override. Defaults to direct locally and queue on production Vercel |
+| `ENQUIRY_ENVIRONMENT` | `production` or `staging`. Must match the Apps Script setup |
+| `ENQUIRY_QUEUE_REGION` | Vercel queue region, defaults to `iad1`. Keep this stable while messages are pending |
+| `ENQUIRY_GOOGLE_CONCURRENCY` | Polling consumer-group limit, defaults to 3 and is capped at 10 |
+| `CRON_SECRET` | Server-only bearer token sent by Vercel to the worker |
+
+Direct delivery waits for Google and does not buffer a burst of requests. Use queue mode for the 300-request staging test.
+
+The browser reuses the same UUID for unchanged submissions retried after an error. API clients should reuse an `Idempotency-Key` only for an identical payload. Vercel keeps the first publication within its idempotency window. Google searches the delivery tab for that exact UUID under a script lock before appending. If the Sheet write succeeds but its acknowledgement is lost, the retry finds the existing row. Delivery attempts are **at least once within queue retention**, with one visible Sheet row per enquiry ID. Existing rows and IDs must be retained for deduplication.
+
+Temporary failures back off exponentially. Permanent failures or exhausted retries are moved to the environment’s `kft-enquiries-<environment>-failed` topic. The worker log records the enquiry ID, failure code, and failed message ID without contact details. After fixing the cause, make an authenticated `POST /api/internal/enquiry-delivery` with `{"operation":"retry","messageId":"<failed message ID>"}` before expiry. Use the same bearer token as cron.
+
+### Staging burst test
+
+Use a dedicated Vercel staging project with its own Apps Script project and spreadsheet. Set `ENQUIRY_DESTINATION_ENVIRONMENT=staging` in that script, run both setup functions, and set `ENQUIRY_ENVIRONMENT=staging` on Vercel. Deploy to the staging project’s production target so cron runs. Set `STAGING_ENQUIRY_ORIGIN` to the staging HTTPS URL and `STAGING_CRON_SECRET` to the staging cron secret, then run `npm run load:enquiries`.
+
+The test verifies the staging destination before sending 300 concurrent synthetic requests, measures queue acceptance and response latency, and checks the test IDs appear exactly once each in the staging Sheet. The default p95 budget is five seconds and the delivery deadline is 45 minutes. Override these with `STAGING_MAX_P95_MS` and `STAGING_DELIVERY_TIMEOUT_MS`. Test requests stay away from the production Form and Sheet.

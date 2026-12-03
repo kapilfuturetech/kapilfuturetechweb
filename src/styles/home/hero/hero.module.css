@@ -1,0 +1,273 @@
+.hero {
+  --navy: #15265e;
+  --ink: #17202a;
+  --muted: #46556b;
+  --tint: #eaf0fc;
+  background: #fff;
+  color: var(--ink);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero :is(a, button):focus-visible {
+  outline: 2px solid #3154a5;
+  outline-offset: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .7rem;
+  border-radius: .35rem;
+  background: var(--tint);
+  color: var(--navy);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.badge::before {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.content h1 {
+  max-width: 15ch;
+  margin: 1.1rem 0;
+  font-size: clamp(2.35rem, 4.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.intro {
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem .95rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.primary:hover {
+  background: #213b83;
+}
+
+.actions .secondary {
+  border-color: #e1e7f3;
+  color: var(--navy);
+}
+
+.secondary:hover {
+  background: var(--tint);
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .25rem;
+  padding: .65rem;
+  border-radius: .4rem;
+  background: var(--tint);
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: .65rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.stats dd {
+  color: var(--navy);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.carousel {
+  min-width: 0;
+  padding: clamp(.75rem, 2vw, 1.35rem);
+  border-radius: .75rem;
+  background: var(--tint);
+  box-shadow: 0 12px 26px #14265e15;
+  scroll-margin-top: 1rem;
+}
+
+/* Overlapping slides reserve enough space for the tallest slide at each width. */
+.slides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card {
+  grid-area: 1 / 1;
+  padding: clamp(.85rem, 2vw, 1.4rem);
+  border-radius: .5rem;
+  background: #fff;
+  transition: opacity 180ms ease;
+}
+
+.card[inert] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem;
+  color: var(--navy);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cardHeader span {
+  padding: .25rem .42rem;
+  border-radius: .2rem;
+  background: var(--tint);
+}
+
+.cardHeader span:first-child {
+  background: var(--navy);
+  color: #fff;
+}
+
+.productImage {
+  position: relative;
+  height: clamp(12rem, 26vw, 20rem);
+  margin-block: .65rem;
+  overflow: hidden;
+}
+
+.productImage img {
+  padding: .5rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* The GPS image has extra transparent space around the receiver. */
+.productImage[data-product="gps-rtk"] img {
+  scale: 1.22;
+}
+
+.productCopy h2 {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.productCopy p {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .8rem;
+}
+
+.features li {
+  padding: .24rem .45rem;
+  border-radius: .2rem;
+  background: var(--tint);
+  color: var(--navy);
+  font-size: .7rem;
+}
+
+.productLink {
+  display: inline-block;
+  margin-top: .85rem;
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.productLink:hover {
+  text-decoration: underline;
+}
+
+.dots,
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.carousel .dots button,
+.carousel .arrows button {
+  cursor: pointer;
+  border-radius: .35rem;
+  color: var(--navy);
+}
+
+.dots button {
+  display: grid;
+  width: 1.6rem;
+  height: 2.4rem;
+  place-items: center;
+}
+
+.dots button::before {
+  content: "";
+  width: .45rem;
+  height: .3rem;
+  border-radius: 1rem;
+  background: #7d8eaf;
+}
+
+.dots button[aria-pressed="true"]::before {
+  width: 1.15rem;
+  background: var(--navy);
+}
+
+.arrows button {
+  width: 2.45rem;
+  height: 2.45rem;
+  background: #fff;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.arrows button:hover {
+  background: #d8e3fb;
+}
+
+.arrows .rotationControl {
+  font-size: .9rem;
+}
+
+.carousel button:focus-visible {
+  outline: 2px solid #3154a5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
