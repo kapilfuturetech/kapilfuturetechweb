@@ -1,5 +1,9 @@
+const configuredSiteUrl = process.env.SITE_URL?.trim();
+
 export const site = {
-  url: process.env.SITE_URL?.trim(),
+  url: configuredSiteUrl && (
+    configuredSiteUrl.includes("://") ? configuredSiteUrl : `https://${configuredSiteUrl}`
+  ),
 };
 
 export const companyContact = {
