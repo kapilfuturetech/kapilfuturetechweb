@@ -1,0 +1,26 @@
+.viewport {
+  overflow: clip;
+  border-radius: .5rem;
+}
+
+.track {
+  display: flex;
+  transition: transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.track > .slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  transition: none;
+}
+
+.track > .slide[inert] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
