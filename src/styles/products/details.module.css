@@ -87,9 +87,14 @@
 }
 
 .media video,
+.modelLayer,
 .modelViewer {
   position: absolute;
   inset: 0;
+}
+
+.modelLayer[aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .mediaChoices {

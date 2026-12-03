@@ -2,6 +2,13 @@ import Link from "next/link";
 import { companyContact } from "@/config/site";
 import styles from "@/styles/common/footer.module.css";
 
+const socialLinks = [
+  { name: "Instagram", href: "https://www.instagram.com/kapilfuturetech" },
+  { name: "YouTube", href: "https://www.youtube.com/@KapilFutureTech" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/kapil-future-tech/" },
+  { name: "Facebook", href: "https://www.facebook.com/people/Kapil-Future-Tech/61590482794477/" },
+];
+
 export default function Footer() {
   return (
     <footer className={styles.footer}>
@@ -10,6 +17,13 @@ export default function Footer() {
           <div className="col-12 col-lg-5">
             <p className="text-lg font-bold">Kapil Future Tech</p>
             <p className="mt-2 text-sm">Made-in-India UAV avionics and flight software for commercial, industrial and agricultural operations.</p>
+            <nav aria-label="Kapil Future Tech social media">
+              <ul className={styles.socialLinks}>
+                {socialLinks.map(({ name, href }) => (
+                  <li key={name}><a href={href}>{name}</a></li>
+                ))}
+              </ul>
+            </nav>
           </div>
           <nav className="col-12 col-sm-6 col-lg-3" aria-label="Footer navigation">
             <p className="font-semibold">Explore</p>

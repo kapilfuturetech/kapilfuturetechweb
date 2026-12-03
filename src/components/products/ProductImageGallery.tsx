@@ -64,14 +64,17 @@ export default function ProductImageGallery({ image, name, video, model, unoptim
   model?: string;
   unoptimized: boolean;
 }) {
-  const [selected, setSelected] = useState<MediaKind>("image");
+  const choices: MediaKind[] = [];
+  if (video) choices.push("video");
+  if (model) choices.push("model");
+  choices.push("image");
+
+  const [selected, setSelected] = useState<MediaKind>(video ? "video" : "image");
+  const [modelStarted, setModelStarted] = useState(!video);
   const [videoFailed, setVideoFailed] = useState(false);
   const videoPoster = video ? `/images/products/media/${video}.jpg` : image;
   const modelPoster = model ? `/images/products/media/${model.replace(/\.[a-f0-9]{12}\.glb$/, "-model.jpg")}` : image;
   const previews = { video: videoPoster, model: modelPoster, image };
-  const choices: MediaKind[] = ["image"];
-  if (video) choices.push("video");
-  if (model) choices.push("model");
 
   return (
     <div>
@@ -86,12 +89,24 @@ export default function ProductImageGallery({ image, name, video, model, unoptim
             muted
             playsInline
             preload="metadata"
-            onError={() => setVideoFailed(true)}
+            ref={(element) => {
+              if (element && element.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+                setModelStarted(true);
+              }
+            }}
+            onLoadedData={() => setModelStarted(true)}
+            onError={() => {
+              setVideoFailed(true);
+              setModelStarted(true);
+            }}
           />
-        ) : selected === "model" && model ? (
-          <ProductModel src={`/glb/${model}`} image={modelPoster} name={name} />
-        ) : (
+        ) : selected !== "model" && (
           <Image src={image} alt={name} fill unoptimized={unoptimized} sizes={gallerySizes} />
+        )}
+        {model && modelStarted && (
+          <div className={styles.modelLayer} aria-hidden={selected !== "model"} inert={selected !== "model"}>
+            <ProductModel src={`/glb/${model}`} image={modelPoster} name={name} />
+          </div>
         )}
         {selected === "video" && videoFailed && (
           <p className={styles.mediaError} role="status">The product video couldn’t load.</p>
@@ -102,6 +117,7 @@ export default function ProductImageGallery({ image, name, video, model, unoptim
           {choices.map((kind) => (
             <button key={kind} type="button" aria-pressed={selected === kind} onClick={() => {
               if (kind === "video") setVideoFailed(false);
+              else setModelStarted(true);
               setSelected(kind);
             }}>
               <span className={styles.mediaPreview}>
