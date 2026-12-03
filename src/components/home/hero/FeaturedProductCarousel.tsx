@@ -8,39 +8,43 @@ import styles from "@/styles/home/hero/hero.module.css";
 type FeaturedProduct = {
   name: string;
   slug: string;
-  category: string;
+  category: "hardware" | "software";
   image: string;
   description: string;
   features: readonly string[];
 };
 
 export default function FeaturedProductCarousel({ products }: { products: readonly FeaturedProduct[] }) {
-  const { carousel, active, setActive, move, canRotate, rotating, toggleRotation } = useCarouselRotation(products.length, 6000);
+  const { carousel, active, setActive, move, rotating } = useCarouselRotation(products.length, 6000);
 
   return (
-    <section ref={carousel} id="featured-products" className={styles.carousel} aria-label="Featured products">
+    <section ref={carousel} id="featured-products" className={styles.carousel} aria-label="Product carousel">
       <div className={styles.slides} aria-live={rotating ? "off" : "polite"} aria-atomic="true">
         {products.map((product, index) => (
           <article key={product.slug} className={styles.card} inert={index !== active}>
             <div className={styles.cardHeader}>
-              <span>Featured hardware</span>
               <span>{product.category}</span>
             </div>
             <div className={styles.productImage} data-product={product.slug}>
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                sizes="(max-width: 991px) 92vw, (max-width: 1199px) 44vw, 500px"
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+              {index === active && (
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 991px) 92vw, (max-width: 1199px) 44vw, 500px"
+                  loading="eager"
+                  unoptimized={product.category === "software"}
+                />
+              )}
             </div>
             <div className={styles.productCopy}>
               <h2>{product.name}</h2>
               <p>{product.description}</p>
-              <ul className={styles.features}>
-                {product.features.map((feature) => <li key={feature}>{feature}</li>)}
-              </ul>
+              {product.features.length > 0 && (
+                <ul className={styles.features}>
+                  {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              )}
               <Link href={`/products/${product.slug}`} className={styles.productLink}>
                 View Product <span aria-hidden="true">→</span>
               </Link>
@@ -61,16 +65,6 @@ export default function FeaturedProductCarousel({ products }: { products: readon
           ))}
         </div>
         <div className={styles.arrows} role="group" aria-label="Browse products">
-          {canRotate && (
-            <button
-              type="button"
-              className={styles.rotationControl}
-              aria-label={rotating ? "Pause product slides" : "Play product slides"}
-              onClick={toggleRotation}
-            >
-              <span aria-hidden="true">{rotating ? "Ⅱ" : "▶"}</span>
-            </button>
-          )}
           <button type="button" aria-label="Previous product" onClick={() => move(-1)}>
             <span aria-hidden="true">‹</span>
           </button>

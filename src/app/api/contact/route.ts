@@ -7,11 +7,26 @@ import { brochureCategory, parseEnquiry } from "@/lib/validations";
 import { enquiryIdPattern, managedQueueEnabled } from "@/services/contact.service";
 import { deliverEnquiry, DeliveryError, googleDeliveryConfigured } from "@/services/enquiry-delivery";
 import { enqueueEnquiry } from "@/services/enquiry-queue";
+import { MysqlEnquiryError, saveMysqlEnquiry } from "@/services/enquiry-mysql";
+
+const mysqlDiagnostics: Record<string, string> = {
+  MYSQL_CONFIG: "Check the MySQL database name, user, password and port in the server environment.",
+  ECONNREFUSED: "MySQL refused the connection. If you are developing locally, localhost refers to this computer.",
+  ENOTFOUND: "The MySQL host could not be resolved. Check MYSQL_HOST.",
+  ETIMEDOUT: "The MySQL connection timed out. Check the host, port, and database access settings.",
+  ER_ACCESS_DENIED_ERROR: "MySQL rejected the login. Check the database user, password, and allowed hosts.",
+  ER_BAD_DB_ERROR: "MySQL could not find the configured database. Check MYSQL_DATABASE.",
+  ER_NO_SUCH_TABLE: "The selected MySQL database has no websiteenquries table.",
+  ER_BAD_FIELD_ERROR: "The websiteenquries schema is missing an expected column. Check that the enquiry_id migration ran.",
+};
 
 export async function POST(request: Request) {
   const dev = process.env.NODE_ENV === "development";
   const queued = managedQueueEnabled();
-  const localTest = dev && !queued && (process.env.ENQUIRY_LOCAL_TEST === "1" ||
+  const mode = process.env.ENQUIRY_DELIVERY_MODE;
+  const saveToMysql = mode === "mysql" || mode === "both";
+  const saveToSheets = mode !== "mysql";
+  const localTest = dev && !queued && !saveToMysql && (process.env.ENQUIRY_LOCAL_TEST === "1" ||
     (!process.env.GOOGLE_ENQUIRY_URL?.trim() && !process.env.GOOGLE_ENQUIRY_SECRET?.trim()));
 
   const data = await request.formData().catch(() => null);
@@ -44,14 +59,24 @@ export async function POST(request: Request) {
     if (!enquiryIdPattern.test(id)) {
       return Response.json({ error: "Invalid submission identifier." }, { status: 400 });
     }
-    if (!googleDeliveryConfigured()) throw new DeliveryError("sheet_setup_required");
     const record = { id: id.toLowerCase(), submittedAt: new Date().toISOString(), fields: enquiry };
-    if (queued) await enqueueEnquiry(record);
-    else await deliverEnquiry(record);
+    if (saveToSheets && !googleDeliveryConfigured()) throw new DeliveryError("sheet_setup_required");
+    if (saveToMysql) await saveMysqlEnquiry(record);
+    if (saveToSheets) {
+      if (queued) await enqueueEnquiry(record);
+      else await deliverEnquiry(record);
+    }
 
     return Response.json({ ...result, enquiryId: record.id });
   } catch (error) {
+    if (error instanceof MysqlEnquiryError) {
+      console.error("MySQL enquiry write failed", error.code);
+      return Response.json({
+        error: dev && mysqlDiagnostics[error.code] || "Enquiries are temporarily unavailable.",
+      }, { status: 503 });
+    }
     const code = error instanceof DeliveryError ? error.code : "";
+    if (code) console.error("Google Sheets enquiry delivery failed", code);
     const diagnostic = code === "sheet_setup_required"
       ? "Google Sheets is not configured. Check the Apps Script web app URL, secret, and delivery setup."
       : code === "unauthorized"

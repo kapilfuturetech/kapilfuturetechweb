@@ -6,7 +6,7 @@ import { testimonials } from "@/data/home/testimonials";
 import styles from "@/styles/home/testimonials/testimonials.module.css";
 
 export default function TestimonialsSection() {
-  const { carousel, active, setActive, move, canRotate, rotating, toggleRotation } = useCarouselRotation(testimonials.length, 8000);
+  const { carousel, active, setActive, move, rotating } = useCarouselRotation(testimonials.length, 8000);
 
   return (
     <section ref={carousel} id="testimonials" className={styles.section} aria-labelledby="testimonials-title">
@@ -21,16 +21,6 @@ export default function TestimonialsSection() {
           ))}
         </div>
         <div className={styles.controls} role="group" aria-label="Browse testimonials">
-          {canRotate && (
-            <button
-              type="button"
-              className={styles.rotationControl}
-              aria-label={rotating ? "Pause testimonials" : "Play testimonials"}
-              onClick={toggleRotation}
-            >
-              <span aria-hidden="true">{rotating ? "Ⅱ" : "▶"}</span>
-            </button>
-          )}
           <button type="button" aria-label="Previous testimonial" aria-controls="testimonial-quotes" onClick={() => move(-1)}>←</button>
           <button type="button" aria-label="Next testimonial" aria-controls="testimonial-quotes" onClick={() => move(1)}>→</button>
           <div className={styles.dots}>

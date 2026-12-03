@@ -16,6 +16,83 @@
   cursor: wait;
 }
 
+.submitFeedback {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.submitFeedback:not(:empty) {
+  margin-top: .85rem;
+  padding: .75rem .9rem;
+  border: 1px solid #c8d7f0;
+  border-radius: .45rem;
+  background: #eef4ff;
+  color: #15265e;
+}
+
+.submitFeedback[data-state="sent"] {
+  border-color: #b8dfce;
+  background: #eaf7f0;
+  color: #15563e;
+}
+
+.submitFeedback[data-state="error"] {
+  border-color: #eacbd0;
+  background: #fff1f2;
+  color: #84283a;
+}
+
+.submitProgress {
+  display: block;
+  overflow: hidden;
+  height: .25rem;
+  margin-top: .55rem;
+  border-radius: 1rem;
+  background: #cfddf7;
+}
+
+.submitProgress::after {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #3154a5;
+  animation: submitProgress 1.15s ease-in-out infinite alternate;
+  content: "";
+}
+
+.submitSuccess {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.submitSuccess span {
+  display: grid;
+  flex: 0 0 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #15563e;
+  color: white;
+  animation: submitCheck 220ms ease-out;
+}
+
+@keyframes submitProgress {
+  to { transform: translateX(150%); }
+}
+
+@keyframes submitCheck {
+  from { transform: scale(.65); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitProgress::after,
+  .submitSuccess span {
+    animation: none;
+  }
+}
+
 .form label {
   display: flex;
   flex-direction: column;
@@ -32,6 +109,16 @@
   color: #17202a;
   padding: .65rem .7rem;
   font-weight: 400;
+}
+
+.form :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #a13146;
+}
+
+.fieldError {
+  color: #84283a;
+  font-size: .8rem;
+  font-weight: 600;
 }
 
 .form textarea {

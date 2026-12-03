@@ -218,6 +218,15 @@
   gap: .4rem;
 }
 
+.dots {
+  flex-wrap: wrap;
+  gap: 0 .15rem;
+}
+
+.arrows {
+  flex-shrink: 0;
+}
+
 .carousel .dots button,
 .carousel .arrows button {
   cursor: pointer;
@@ -255,10 +264,6 @@
 
 .arrows button:hover {
   background: #d8e3fb;
-}
-
-.arrows .rotationControl {
-  font-size: .9rem;
 }
 
 .carousel button:focus-visible {

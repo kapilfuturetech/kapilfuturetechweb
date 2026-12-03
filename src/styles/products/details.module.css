@@ -86,6 +86,37 @@
   pointer-events: none;
 }
 
+.modelLoading {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #17202a;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.modelLoading::after {
+  width: 1.45rem;
+  height: 1.45rem;
+  border: .16rem solid #71839a;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: modelSpin .8s linear infinite;
+  content: "";
+}
+
+@keyframes modelSpin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modelLoading::after { animation: none; }
+}
+
 .media video,
 .modelLayer,
 .modelViewer {

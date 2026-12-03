@@ -5,7 +5,7 @@ const nextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["@vercel/queue"],
+  serverExternalPackages: ["@vercel/queue", "mysql2"],
   async headers() {
     return [
       {

@@ -11,14 +11,12 @@ function subscribeToMotionPreference(onChange: () => void) {
 export function useCarouselRotation(slideCount: number, delay: number) {
   const carousel = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reducedMotion = useSyncExternalStore(
     subscribeToMotionPreference,
     () => window.matchMedia(motionQuery).matches,
     () => false,
   );
-  const canRotate = slideCount > 1 && !reducedMotion;
-  const rotating = canRotate && !paused;
+  const rotating = slideCount > 1 && !reducedMotion;
 
   useEffect(() => {
     if (!rotating) return;
@@ -34,9 +32,5 @@ export function useCarouselRotation(slideCount: number, delay: number) {
     if (slideCount > 1) setActive((index) => (index + offset + slideCount) % slideCount);
   }
 
-  function toggleRotation() {
-    setPaused((value) => !value);
-  }
-
-  return { carousel, active, setActive, move, canRotate, rotating, toggleRotation };
+  return { carousel, active, setActive, move, rotating };
 }

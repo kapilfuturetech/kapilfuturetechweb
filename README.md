@@ -33,11 +33,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 In Hostinger hPanel, create a **Web App** and import the project. Use the **Next.js** preset, Node.js **24.x**, and npm. Set the root directory to the folder containing this project's `package.json` and use `npm run build` as the build command. This uses Webpack, which can build with Next.js's SWC WebAssembly fallback on hosts where the native SWC binary cannot load. The contact form uses a server-side API route, so deploy it as a Node.js web app. [Hostinger deployment guide](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
 
-In hPanel’s environment variables, set `SITE_URL` to your public HTTPS domain, add `GOOGLE_ENQUIRY_URL` and `GOOGLE_ENQUIRY_SECRET` from the Google setup below, and set `ENQUIRY_ENVIRONMENT=production` and `ENQUIRY_DELIVERY_MODE=direct`. Direct mode sends enquiries to Google Apps Script during the request and confirms success after Google acknowledges the write. After deployment, submit a test enquiry and confirm it appears in the **Website enquiries** tab. [Hostinger environment variable guide](https://www.hostinger.com/support/how-to-add-environment-variables-during-node-js-application-deployment/)
+In hPanel’s environment variables, set `SITE_URL` to your public HTTPS domain. To save enquiries to MySQL and Google Sheets, set `ENQUIRY_DELIVERY_MODE=both` and configure both destinations below. Use `mysql` for MySQL alone. [Hostinger environment variable guide](https://www.hostinger.com/support/how-to-add-environment-variables-during-node-js-application-deployment/)
+
+### MySQL enquiries
+
+In phpMyAdmin, select the database containing `websiteenquries` and run this once to add the unique submission ID. Existing rows can keep a blank ID.
+
+```sql
+ALTER TABLE `websiteenquries`
+  ADD COLUMN `enquiry_id` CHAR(36) NULL,
+  ADD UNIQUE KEY `websiteenquries_enquiry_id_unique` (`enquiry_id`);
+```
+
+Set `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` to the database credentials. Set `MYSQL_HOST` and `MYSQL_PORT` if the database uses a different address from the defaults `localhost` and `3306`. The database user needs access to the table for duplicate-safe inserts. Keep these settings in the server environment.
+
+After deployment, submit a test enquiry and check the `websiteenquries` table in phpMyAdmin. In `both` mode, also check the **Website enquiries** tab in Google Sheets. The app writes to MySQL first and confirms success after both writes. An unchanged retry after a temporary failure uses the same submission ID in both destinations. This covers contact, product, and brochure forms.
 
 ## Enquiries and Google Sheets
 
-Google Sheets is the permanent destination. The existing Google Form and its response history stay intact. Website enquiries are written to the **Website enquiries** tab in that same spreadsheet. These writes do not fire Google Form submit triggers.
+In `both`, `direct`, or `queue` delivery mode, website enquiries are written to the **Website enquiries** tab. The existing Google Form and its response history stay intact. These writes do not fire Google Form submit triggers.
 
 ### Set up Google
 

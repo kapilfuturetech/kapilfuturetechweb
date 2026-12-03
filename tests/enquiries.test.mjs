@@ -70,7 +70,8 @@ async function setup(t) {
   const topics = new Map();
   const queueOptions = [];
   const retryDelays = [];
-  const failure = { queue: false, timeoutAfterWrite: false, googleStatus: 0 };
+  const mysqlRows = new Map();
+  const failure = { queue: false, timeoutAfterWrite: false, googleStatus: 0, mysql: false };
   const env = {
     NODE_ENV: "production", ENQUIRY_DELIVERY_MODE: "queue", ENQUIRY_ENVIRONMENT: "staging",
     GOOGLE_ENQUIRY_URL: "https://script.google.com/macros/s/mock/exec", GOOGLE_ENQUIRY_SECRET: "test-key",
@@ -120,6 +121,20 @@ async function setup(t) {
   const modules = {
     "@vercel/queue": { PollingQueueClient: MockQueue },
     "@/data/products/catalog-products": { catalogProducts: [{ name: led, slug: "led" }] },
+    "mysql2/promise": {
+      createPool(options) {
+        assert.equal(options.database, "test-enquiries");
+        return {
+          async execute(sql, parameters) {
+            assert.match(sql, /INSERT INTO websiteenquries/);
+            assert.match(sql, /ON DUPLICATE KEY UPDATE/);
+            assert.equal(sql.match(/\?/g).length, parameters.length);
+            if (failure.mysql) throw new Error("Database unavailable");
+            if (!mysqlRows.has(parameters[0])) mysqlRows.set(parameters[0], [...parameters]);
+          },
+        };
+      },
+    },
   };
   function load(file) {
     const exports = {};
@@ -135,17 +150,21 @@ async function setup(t) {
   modules["@/lib/validations"] = load("src/lib/validations.ts");
   modules["@/data/products/product-brochures"] = load("src/data/products/product-brochures.ts");
   modules["@/services/contact.service"] = load("src/services/contact.service.ts");
+  modules["@/services/enquiry-mysql"] = load("src/services/enquiry-mysql.ts");
   modules["@/services/enquiry-delivery"] = load("src/services/enquiry-delivery.ts");
   const queue = load("src/services/enquiry-queue.ts");
   modules["@/services/enquiry-queue"] = queue;
   const { POST } = load("src/app/api/contact/route.ts");
-  return { POST, queue, google, failure, env, directory, topics, queueOptions, retryDelays };
+  return { POST, queue, google, failure, env, directory, topics, queueOptions, retryDelays, mysqlRows };
 }
 
 test("rejects invalid data and does not report success if the queue rejects the write", async (t) => {
   const { POST, failure, topics } = await setup(t);
   assert.equal((await POST(makeRequest({ ...general, email: "invalid" }))).status, 400);
   assert.equal((await POST(makeRequest({ ...brochure, city: "" }))).status, 400);
+  assert.equal((await POST(makeRequest({ ...general, message: "   " }))).status, 400);
+  assert.equal((await POST(makeRequest({ ...product, phone: "call me" }))).status, 400);
+  assert.equal((await POST(makeRequest({ ...brochure, phone: "" }))).status, 400);
   failure.queue = true;
   assert.equal((await POST(makeRequest(general))).status, 503);
   assert.equal(topics.size, 0);
@@ -163,6 +182,73 @@ test("local direct delivery uses Google without a database, and explicit file mo
   const saved = await readFile(path.join(directory, ".local", "enquiries.jsonl"), "utf8");
   assert.equal(JSON.parse(saved).email, general.email);
   assert.equal(google.writes(), 1);
+});
+
+test("MySQL mode saves all enquiry types, deduplicates retries and reports write failures", async (t) => {
+  const { POST, env, failure, google, mysqlRows, topics } = await setup(t);
+  Object.assign(env, {
+    NODE_ENV: "development",
+    ENQUIRY_DELIVERY_MODE: "mysql",
+    ENQUIRY_LOCAL_TEST: "1",
+    MYSQL_DATABASE: "test-enquiries",
+    MYSQL_USER: "test-user",
+    MYSQL_PASSWORD: "test-password",
+  });
+  delete env.GOOGLE_ENQUIRY_URL;
+  delete env.GOOGLE_ENQUIRY_SECRET;
+
+  const id = randomUUID();
+  for (const payload of [general, { ...general, message: "Retry" }]) {
+    assert.deepEqual(await (await POST(makeRequest(payload, id))).json(), { ok: true, enquiryId: id });
+  }
+  assert.equal(mysqlRows.get(id).at(-1), general.message);
+  assert.equal((await POST(makeRequest(product))).status, 200);
+  assert.equal((await (await POST(makeRequest(brochure))).json()).brochure.endsWith(".pdf"), true);
+  assert.equal(mysqlRows.size, 3);
+  assert.equal(google.writes(), 0);
+  assert.equal(topics.size, 0);
+
+  failure.mysql = true;
+  assert.equal((await POST(makeRequest(general))).status, 503);
+  assert.equal(mysqlRows.size, 3);
+});
+
+test("dual delivery confirms both writes and safely retries partial failures", async (t) => {
+  const { POST, env, failure, google, mysqlRows, topics } = await setup(t);
+  Object.assign(env, {
+    ENQUIRY_DELIVERY_MODE: "both",
+    MYSQL_DATABASE: "test-enquiries",
+    MYSQL_USER: "test-user",
+    MYSQL_PASSWORD: "test-password",
+  });
+
+  const contactId = randomUUID();
+  failure.googleStatus = 503;
+  assert.equal((await POST(makeRequest(general, contactId))).status, 503);
+  assert.ok(mysqlRows.has(contactId));
+  assert.equal(google.writes(), 0);
+  failure.googleStatus = 0;
+  assert.equal((await POST(makeRequest(general, contactId))).status, 200);
+
+  const brochureId = randomUUID();
+  failure.timeoutAfterWrite = true;
+  assert.equal((await POST(makeRequest(brochure, brochureId))).status, 503);
+  const brochureResponse = await POST(makeRequest(brochure, brochureId));
+  assert.equal(brochureResponse.status, 200);
+  assert.match((await brochureResponse.json()).brochure, /\.pdf$/);
+
+  const productId = randomUUID();
+  failure.mysql = true;
+  assert.equal((await POST(makeRequest(product, productId))).status, 503);
+  assert.equal(google.writes(), 2);
+  failure.mysql = false;
+  assert.equal((await POST(makeRequest(product, productId))).status, 200);
+
+  const ids = [contactId, brochureId, productId];
+  assert.deepEqual([...mysqlRows.keys()], ids);
+  assert.deepEqual([...google.rows.values()].map(([id]) => id), ids);
+  assert.equal(google.writes(), 3);
+  assert.equal(topics.size, 0);
 });
 
 test("accepts 300 concurrent requests across all three flows and delivers distinct Sheet rows", async (t) => {

@@ -50,7 +50,7 @@ function ProductModel({ src, image, name }: { src: string; image: string; name: 
       {!loaded && (
         <>
           <Image src={image} alt="" fill sizes={gallerySizes} className={styles.modelPoster} />
-          <p className={styles.mediaError} role="status">Loading 3D model…</p>
+          <span className={styles.modelLoading} role="status" aria-label="Loading 3D model" />
         </>
       )}
     </div>

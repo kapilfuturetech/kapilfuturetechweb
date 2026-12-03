@@ -172,7 +172,3 @@
 .controls {
   flex-wrap: wrap;
 }
-
-.controls .rotationControl {
-  font-size: .9rem;
-}
