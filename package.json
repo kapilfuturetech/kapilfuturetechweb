@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:hostinger": "next build --webpack",
+    "build": "next build --webpack",
+    "build:hostinger": "npm run build",
     "start": "next start",
     "lint": "eslint",
     "test:enquiries": "node --test tests/enquiries.test.mjs",
