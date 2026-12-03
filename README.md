@@ -31,7 +31,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Hostinger
 
-In Hostinger hPanel, create a **Web App** and import the project. Use the **Next.js** preset, Node.js **24.x**, and npm. Set the root directory to the folder containing this project's `package.json` and use `npm run build` as the build command. The contact form uses a server-side API route, so deploy it as a Node.js web app. [Hostinger deployment guide](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
+In Hostinger hPanel, create a **Web App** and import the project. Use the **Next.js** preset, Node.js **24.x**, and npm. Set the root directory to the folder containing this project's `package.json` and use `npm run build:hostinger` as the build command. This uses Webpack, which can build with Next.js's SWC WebAssembly fallback on hosts where the native SWC binary cannot load. The contact form uses a server-side API route, so deploy it as a Node.js web app. [Hostinger deployment guide](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)
 
 In hPanel’s environment variables, set `SITE_URL` to your public HTTPS domain, add `GOOGLE_ENQUIRY_URL` and `GOOGLE_ENQUIRY_SECRET` from the Google setup below, and set `ENQUIRY_ENVIRONMENT=production` and `ENQUIRY_DELIVERY_MODE=direct`. Direct mode sends enquiries to Google Apps Script during the request and confirms success after Google acknowledges the write. After deployment, submit a test enquiry and confirm it appears in the **Website enquiries** tab. [Hostinger environment variable guide](https://www.hostinger.com/support/how-to-add-environment-variables-during-node-js-application-deployment/)
 
