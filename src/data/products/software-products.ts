@@ -5,6 +5,7 @@ type SoftwareProduct = ProductDetails & {
   title: string;
   description: string;
   image: string;
+  detailImage?: string;
 };
 
 export const softwareProducts: readonly SoftwareProduct[] = [
@@ -12,7 +13,7 @@ export const softwareProducts: readonly SoftwareProduct[] = [
     slug: "kft-gcs",
     title: "KFT GCS",
     description: "Ground control software for flight monitoring, control, and mission management.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAI6hdL9a0DF2BxxKo8ejn_Rw_3k_V_ayO6nA2UZg2HnP3S455w9fFEj4otCLRfdQhPhAzJToo3pYhFgQAmncH3UsvEslcA00FncbXPTyP7V04tqC1uOhvDfAPpOsg_SfMcZY_YUe1RcNC2fVDrCUTQFyft7xv9VOcUWWY9c4uqKmyz_rQEblUzOSGFSDddiBkxsP0LiC13ZFT1L3J1tNhroo1p784ftgGCevpwaCdr",
+    image: "/images/home/software/kft-gcs-mission-planning.webp",
     overview: "Developed in India, KFT GCS brings live telemetry, mission planning and flight controls into one Android ground control app. Agricultural operators can plan field coverage, monitor spraying and review flight logs.",
     download: "https://play.google.com/store/apps/details?id=com.kft.gcs",
     specifications: [
@@ -50,7 +51,8 @@ export const softwareProducts: readonly SoftwareProduct[] = [
     slug: "fleet-management",
     title: "Fleet Management",
     description: "Track, schedule, and review agricultural operations across multiple drones.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCPgKMvzhPSUPf4eXaj7Kng70ldnuKtP90TViSF7_aCVfF93HpdL3d3WPx6rgWJOezKCQzUUUnluDDZJty0g9oMvW963zO8J9VIRp3X1VWUw47bTUXVdTP3ANENlp-UGjauP5VBSMoyaOIA8F-2cEGz091dinz4uz1VhpwPmeqBpBUA6m3hzJ8pa4Q2cfSohgQ6FVzilb64_1Q7v_lIuxnqWcSOmq4qDh7g8PfFkRK4",
+    image: "/images/home/software/fleet-management-monthly-dashboard.webp",
+    detailImage: "/images/home/software/fleet-management-annual-dashboard.webp",
     overview: "Fleet Management gives agricultural teams one cloud dashboard for scheduling, tracking and reviewing work across multiple UAVs.",
     download: "https://kftgcs.com/",
     specifications: [["Delivery", "Cloud dashboard"], ["Scope", "Multi-UAV agricultural operations"]],

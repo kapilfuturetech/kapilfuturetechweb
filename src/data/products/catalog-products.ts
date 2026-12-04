@@ -7,6 +7,7 @@ type CatalogProduct = ProductDetails & {
   slug: string;
   name: string;
   image: string;
+  detailImage?: string;
   description: string;
   features: readonly string[];
   category: "hardware" | "software";

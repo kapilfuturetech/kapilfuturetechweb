@@ -23,7 +23,7 @@ export default function ProductCard({ slug, name, description, image, category, 
           src={image}
           alt={software ? `${name} interface preview` : name}
           fill
-          unoptimized={software}
+          unoptimized={software && !image.startsWith("/")}
           sizes={`(max-width: 575px) 90vw, (max-width: 991px) 45vw, ${desktopImageWidth}`}
         />
       </div>

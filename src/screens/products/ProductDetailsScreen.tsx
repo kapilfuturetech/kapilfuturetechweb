@@ -15,6 +15,7 @@ export default function ProductDetailsScreen({ slug }: { slug: string }) {
   if (!product) notFound();
 
   const { overview, specifications, capabilities, platforms, firmware, applications, includedItems, source, download } = product;
+  const detailImage = product.detailImage ?? product.image;
   const brochure = getProductBrochure(slug);
   const category = product.category === "hardware" ? "Hardware" : "Software";
   const related = catalogProducts.filter((item) => item.category === product.category && item.slug !== slug).slice(0, 3);
@@ -32,8 +33,8 @@ export default function ProductDetailsScreen({ slug }: { slug: string }) {
           <ProductImageGallery
             key={slug}
             name={product.name}
-            image={product.image}
-            unoptimized={product.category === "software"}
+            image={detailImage}
+            unoptimized={product.category === "software" && !detailImage.startsWith("/")}
             {...productMedia[slug]}
           />
           <div>
@@ -133,7 +134,7 @@ export default function ProductDetailsScreen({ slug }: { slug: string }) {
             {related.map((item) => (
               <Link className={styles.card} href={`/products/${item.slug}`} key={item.slug}>
                 <div className={styles.thumbnail}>
-                  <Image src={item.image} alt="" fill unoptimized={item.category === "software"} sizes="(min-width: 992px) 350px, 80vw" />
+                  <Image src={item.image} alt="" fill unoptimized={item.category === "software" && !item.image.startsWith("/")} sizes="(min-width: 992px) 350px, 80vw" />
                 </div>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
