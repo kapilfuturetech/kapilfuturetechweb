@@ -1,95 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { galleryImages } from "@/data/gallery/gallery-images";
 import styles from "@/styles/gallery/gallery-grid/gallery-grid.module.css";
 
-const midpoint = Math.ceil(galleryImages.length / 2);
-const photoRows = [galleryImages.slice(0, midpoint), galleryImages.slice(midpoint)] as const;
-
-function GalleryRow({ row, direction, paused, onOpen }: {
-  row: 0 | 1;
-  direction: -1 | 1;
-  paused: boolean;
-  onOpen: (index: number) => void;
-}) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const repeatStart = useRef<HTMLLIElement>(null);
-  const resumeAt = useRef(0);
-  const photos = photoRows[row];
-  const offset = row === 0 ? 0 : photoRows[0].length;
-
-  useEffect(() => {
-    const scroller = viewport.current;
-    const repeat = repeatStart.current;
-    if (paused || !scroller || !repeat) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const canHover = window.matchMedia("(hover: hover)");
-    let frame = 0;
-    let previousTime = 0;
-    let remainder = 0;
-
-    function animate(time: number) {
-      const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
-      previousTime = time;
-      if (scroller && repeat && time >= resumeAt.current && !reducedMotion.matches &&
-          !scroller.matches(":focus-within") && !(canHover.matches && scroller.matches(":hover"))) {
-        const loopWidth = repeat.offsetLeft;
-        if (loopWidth > scroller.clientWidth) {
-          remainder += elapsed * .025;
-          const step = Math.floor(remainder);
-          remainder -= step;
-          if (step) scroller.scrollLeft = (scroller.scrollLeft + direction * step + loopWidth) % loopWidth;
-        }
-      }
-      frame = window.requestAnimationFrame(animate);
-    }
-
-    frame = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(frame);
-  }, [direction, paused]);
-
-  return (
-    <div
-      ref={viewport}
-      className={styles.viewport}
-      role="region"
-      aria-label={row === 0 ? "First row of gallery photos" : "Second row of gallery photos"}
-      onTouchStart={() => { resumeAt.current = Infinity; }}
-      onTouchEnd={({ touches }) => { if (!touches.length) resumeAt.current = performance.now() + 1500; }}
-      onTouchCancel={() => { resumeAt.current = performance.now() + 1500; }}
-    >
-      <ul className={styles.strip}>
-        {[...photos, ...photos].map((photo, index) => {
-          const repeated = index >= photos.length;
-          return (
-            <li
-              key={`${photo.image}-${repeated}`}
-              className={repeated ? styles.repeat : undefined}
-              aria-hidden={repeated || undefined}
-              ref={index === photos.length ? repeatStart : undefined}
-            >
-              <button
-                type="button"
-                onClick={() => onOpen(offset + index % photos.length)}
-                aria-label={`Enlarge ${photo.title}`}
-                tabIndex={repeated ? -1 : undefined}
-              >
-                <Image src={photo.image} alt="" fill sizes="(max-width: 560px) 42vw, 240px" />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
 export default function GalleryScreen() {
   const [active, setActive] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
   const lightbox = useRef<HTMLDialogElement>(null);
   const selected = active === null ? undefined : galleryImages[active];
 
@@ -111,13 +28,25 @@ export default function GalleryScreen() {
         </div>
       </header>
       <div className={`container-xl ${styles.content}`}>
-        <button type="button" className={styles.motionToggle} onClick={() => setPaused((value) => !value)}>
-          {paused ? "Resume scrolling" : "Pause scrolling"}
-        </button>
-        <div className={styles.rows}>
-          <GalleryRow row={0} direction={-1} paused={paused || active !== null} onOpen={openPhoto} />
-          <GalleryRow row={1} direction={1} paused={paused || active !== null} onOpen={openPhoto} />
-        </div>
+        <ul className={styles.grid} aria-label="Gallery photos">
+          {galleryImages.map((photo, index) => {
+            const wide = index === 0 || index === 3 || index === 10;
+            return (
+              <li key={photo.image} className={styles.tile} data-wide={wide || undefined}>
+                <button type="button" onClick={() => openPhoto(index)} aria-label={`Enlarge ${photo.title}`}>
+                  <span className={styles.media}>
+                    <Image
+                      src={photo.image}
+                      alt=""
+                      fill
+                      sizes={`(max-width: 575px) 94vw, (max-width: 991px) 46vw, ${wide ? "780px" : "390px"}`}
+                    />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
       <dialog
         ref={lightbox}

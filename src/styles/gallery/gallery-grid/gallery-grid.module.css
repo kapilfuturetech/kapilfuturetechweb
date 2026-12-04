@@ -34,7 +34,6 @@
 }
 
 .controls button,
-.motionToggle,
 .close {
   border: 1px solid #b9c9e7;
   border-radius: .5rem;
@@ -47,7 +46,6 @@
 }
 
 .controls button:hover,
-.motionToggle:hover,
 .close:hover {
   border-color: #15265e;
   background: #15265e;
@@ -59,53 +57,42 @@
   outline-offset: 3px;
 }
 
-.motionToggle {
-  margin-bottom: .65rem;
-}
-
-.rows {
+.grid {
   display: grid;
-  gap: .6rem;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.tile {
   min-width: 0;
 }
 
-.viewport {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  padding-block: .3rem .55rem;
-}
-
-.strip {
-  position: relative;
-  display: flex;
-  gap: clamp(.6rem, 1.3vw, 1rem);
-}
-
-.strip li {
-  flex: 0 0 clamp(8.5rem, 42vw, 15rem);
-  min-width: 0;
-}
-
-.strip button {
-  position: relative;
+.tile button {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   overflow: hidden;
   border-radius: .8rem;
-  background: #d7e4f8;
+  background: #fff;
   box-shadow: 0 8px 20px #15265e17;
   cursor: zoom-in;
 }
 
-.strip img {
+.media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 27vw, 21rem);
+  overflow: hidden;
+  background: #d7e4f8;
+}
+
+.media img {
   object-fit: cover;
   object-position: center 42%;
   transition: transform 240ms ease;
 }
 
-.strip button:is(:hover, :focus-visible) img {
+.tile button:is(:hover, :focus-visible) img {
   transform: scale(1.045);
 }
 
@@ -148,13 +135,24 @@
   padding: .9rem 1.2rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .motionToggle,
-  .strip li[aria-hidden="true"] {
-    display: none;
+@media (min-width: 576px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .strip img {
+  .tile[data-wide] {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
     transition: none;
   }
 }

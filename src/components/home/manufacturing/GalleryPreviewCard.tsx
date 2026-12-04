@@ -7,7 +7,7 @@ export default function GalleryPreviewCard({ title, description, image, imageOnl
   return (
     <figure className={`h-full ${styles.card}`}>
       <div className={styles.media}>
-        <Image src={image} alt={imageOnly ? title : ""} fill sizes="(max-width: 767px) min(86vw, 400px), 440px" />
+        <Image src={image} alt={imageOnly ? title : ""} fill sizes="clamp(144px, 42vw, 240px)" />
       </div>
       {!imageOnly && (
         <figcaption className="p-4">
