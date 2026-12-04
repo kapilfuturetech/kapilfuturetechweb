@@ -17,6 +17,11 @@ export const galleryImages = [
     image: `${expoPhotoPath}/visitors-at-kft-stand.webp`,
   },
   {
+    title: "Conversation at the KFT booth",
+    description: "Visitors speak with the KFT team at the exhibition.",
+    image: `${expoPhotoPath}/conversation-at-kft-booth.webp`,
+  },
+  {
     title: "Expo interview",
     description: "A KFT team member speaks on camera from the exhibition stand.",
     image: `${expoPhotoPath}/on-camera-expo-interview.webp`,
