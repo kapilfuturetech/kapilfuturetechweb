@@ -13,6 +13,13 @@ export const hardwareProducts = [
     features: ["Dual IMUs", "10 PWM outputs", "ArduPilot support"],
   },
   brochureProducts["gps-rtk"],
+  {
+    slug: "visionnav",
+    name: "VisionNav",
+    image: "/images/products/visionnav-payload.webp",
+    description: "Vision-based drone navigation for environments with weak or unavailable satellite signals. Currently in development.",
+    features: [],
+  },
   { slug: "power-module", name: "KFT Power Module", image: "/images/home/hardware/powerModule.png", description: "Regulated power distribution for flight electronics and onboard accessories.", features: ["5.5 V regulated output", "3S–22S input"] },
   brochureProducts["current-sensor"],
   brochureProducts.led,

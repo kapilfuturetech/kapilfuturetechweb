@@ -60,6 +60,9 @@ export const productDetails: Partial<Record<string, ProductDetails>> = {
     ],
     applications: ["FPV drones", "Multirotor UAVs"],
   },
+  visionnav: {
+    overview: "VisionNav, currently in development at Kapil Future Tech, is a vision-based navigation technology designed to help drones understand their position when satellite signals are weak, blocked or unavailable. By combining onboard cameras with intelligent processing, it aims to estimate the drone's movement in real time without relying solely on GPS. VisionNav is a step towards more resilient and dependable drone operations in challenging environments.",
+  },
   "power-module": {
     source: "https://www.kapilfuturetech.com/power-module-view-details/",
     specifications: [
