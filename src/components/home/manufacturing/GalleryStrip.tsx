@@ -14,6 +14,9 @@ function GalleryRow({ images, direction, label }: {
   const viewport = useRef<HTMLDivElement>(null);
   const repeatStart = useRef<HTMLLIElement>(null);
   const resumeAt = useRef(0);
+  // Short rows need enough repeated photos to fill the viewport at the loop boundary.
+  const repeatCount = Math.ceil(6 / Math.max(images.length, 1));
+  const repeatedImages = Array.from({ length: repeatCount }, () => images).flat();
 
   useEffect(() => {
     const scroller = viewport.current;
@@ -33,7 +36,7 @@ function GalleryRow({ images, direction, label }: {
       if (time >= resumeAt.current && !reducedMotion.matches && !scroller.matches(":focus-within") &&
           !(canHover.matches && scroller.matches(":hover"))) {
         const loopWidth = repeat.offsetLeft;
-        if (loopWidth > scroller.clientWidth) {
+        if (loopWidth > 0 && scroller.scrollWidth - scroller.clientWidth >= loopWidth) {
           remainder += elapsed * .025;
           const step = Math.floor(remainder);
           remainder -= step;
@@ -64,9 +67,9 @@ function GalleryRow({ images, direction, label }: {
         {images.map((image) => (
           <li key={image.title}><GalleryPreviewCard {...image} imageOnly /></li>
         ))}
-        {images.map((image, index) => (
+        {repeatedImages.map((image, index) => (
           <li
-            key={`repeat-${image.title}`}
+            key={`repeat-${image.title}-${index}`}
             ref={index === 0 ? repeatStart : undefined}
             className={styles.repeat}
             aria-hidden="true"

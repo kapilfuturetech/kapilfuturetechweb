@@ -30,7 +30,7 @@ export default function GalleryScreen() {
       <div className={`container-xl ${styles.content}`}>
         <ul className={styles.grid} aria-label="Gallery photos">
           {galleryImages.map((photo, index) => {
-            const wide = index === 0 || index === 3 || index === 10;
+            const wide = index === 0;
             return (
               <li key={photo.image} className={styles.tile} data-wide={wide || undefined}>
                 <button type="button" onClick={() => openPhoto(index)} aria-label={`Enlarge ${photo.title}`}>
