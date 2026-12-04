@@ -9,7 +9,7 @@ import styles from "@/styles/common/navbar.module.css";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#reliability" },
+  { label: "About", href: "/about-us" },
   { label: "Products", categories: [
     { label: "Software", href: "/#software" },
     { label: "Hardware", href: "/#hardware" },
