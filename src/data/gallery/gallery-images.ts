@@ -51,4 +51,59 @@ export const galleryImages = [
     description: "Visitors take a closer look at the products on the display table.",
     image: `${expoPhotoPath}/hands-on-product-demonstration.webp`,
   },
+  {
+    title: "Expo display visit",
+    description: "Visitors gather beside the display table.",
+    image: `${expoPhotoPath}/expo-display-visit.webp`,
+  },
+  {
+    title: "Conversation in the expo aisle",
+    description: "Two attendees stop to talk beside an exhibition stand.",
+    image: `${expoPhotoPath}/conversation-in-expo-aisle.webp`,
+  },
+  {
+    title: "Visitors near the expo stands",
+    description: "Attendees greet one another on the exhibition floor.",
+    image: `${expoPhotoPath}/visitors-near-expo-stands.webp`,
+  },
+  {
+    title: "Discussion beside the KFT stand",
+    description: "Visitors speak beside the KFT exhibition signage.",
+    image: `${expoPhotoPath}/discussion-beside-kft-stand.webp`,
+  },
+  {
+    title: "Group conversation at the expo",
+    description: "Attendees talk in the aisle between exhibition stands.",
+    image: `${expoPhotoPath}/group-conversation-at-expo.webp`,
+  },
+  {
+    title: "Gathering on the exhibition floor",
+    description: "A group meets near the expo displays.",
+    image: `${expoPhotoPath}/gathering-on-exhibition-floor.webp`,
+  },
+  {
+    title: "Visitors under the KFT sign",
+    description: "Visitors speak with the team at the KFT stand.",
+    image: `${expoPhotoPath}/visitors-under-kft-sign.webp`,
+  },
+  {
+    title: "Discussion in the exhibition hall",
+    description: "A group of attendees talks near the booth displays.",
+    image: `${expoPhotoPath}/discussion-in-exhibition-hall.webp`,
+  },
+  {
+    title: "Visitors reviewing expo materials",
+    description: "Attendees look through materials near the exhibition stands.",
+    image: `${expoPhotoPath}/visitors-reviewing-expo-materials.webp`,
+  },
+  {
+    title: "Expo floor and display table",
+    description: "A wide view of attendees and the equipment display.",
+    image: `${expoPhotoPath}/expo-floor-and-display-table.webp`,
+  },
+  {
+    title: "Equipment display discussion",
+    description: "Visitors examine the equipment together at the display table.",
+    image: `${expoPhotoPath}/equipment-display-discussion.webp`,
+  },
 ] as const;
