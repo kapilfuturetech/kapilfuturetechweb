@@ -5,15 +5,10 @@ import { useRef, useState } from "react";
 import { galleryImages } from "@/data/gallery/gallery-images";
 import styles from "@/styles/gallery/gallery-grid/gallery-grid.module.css";
 
-const categories = ["All photos", "Booth", "Team"] as const;
-type Category = (typeof categories)[number];
-
 export default function GalleryScreen() {
-  const [category, setCategory] = useState<Category>("All photos");
   const [active, setActive] = useState<number | null>(null);
   const lightbox = useRef<HTMLDialogElement>(null);
-  const visiblePhotos = category === "All photos" ? galleryImages : galleryImages.filter((photo) => photo.category === category);
-  const selected = active === null ? undefined : visiblePhotos[active];
+  const selected = active === null ? undefined : galleryImages[active];
 
   function openPhoto(index: number) {
     setActive(index);
@@ -21,7 +16,7 @@ export default function GalleryScreen() {
   }
 
   function move(offset: number) {
-    setActive((index) => index === null ? null : (index + offset + visiblePhotos.length) % visiblePhotos.length);
+    setActive((index) => index === null ? null : (index + offset + galleryImages.length) % galleryImages.length);
   }
 
   return (
@@ -33,24 +28,9 @@ export default function GalleryScreen() {
         </div>
       </header>
       <div className={`container-xl ${styles.content}`}>
-        <div className={styles.filter} role="group" aria-label="Filter gallery photos">
-          {categories.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={category === option}
-              onClick={() => {
-                setCategory(option);
-                setActive(null);
-              }}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-        <ul className={styles.grid} aria-label={category}>
-          {visiblePhotos.map((photo, index) => {
-            const wide = category === "All photos" && index === 0;
+        <ul className={styles.grid} aria-label="Gallery photos">
+          {galleryImages.map((photo, index) => {
+            const wide = index === 0;
             return (
               <li key={photo.image} className={styles.tile} data-wide={wide || undefined}>
                 <button type="button" onClick={() => openPhoto(index)} aria-label={`Enlarge ${photo.title}`}>
@@ -75,7 +55,7 @@ export default function GalleryScreen() {
         aria-labelledby="gallery-photo-title"
         onClose={() => setActive(null)}
         onKeyDown={(event) => {
-          if (visiblePhotos.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+          if (galleryImages.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
           event.preventDefault();
           move(event.key === "ArrowLeft" ? -1 : 1);
         }}
@@ -92,7 +72,7 @@ export default function GalleryScreen() {
             </figcaption>
           </figure>
         )}
-        {visiblePhotos.length > 1 && (
+        {galleryImages.length > 1 && (
           <div className={styles.controls} role="group" aria-label="Browse photos">
             <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>Previous</button>
             <button type="button" aria-label="Next photo" onClick={() => move(1)}>Next</button>

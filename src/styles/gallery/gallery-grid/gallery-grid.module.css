@@ -27,18 +27,12 @@
   padding: clamp(1.4rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem);
 }
 
-.filter,
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: .55rem;
 }
 
-.filter {
-  margin-bottom: 1.35rem;
-}
-
-.filter button,
 .controls button,
 .close {
   border: 1px solid #b9c9e7;
@@ -51,8 +45,6 @@
   cursor: pointer;
 }
 
-.filter button[aria-pressed="true"],
-.filter button:hover,
 .controls button:hover,
 .close:hover {
   border-color: #15265e;
