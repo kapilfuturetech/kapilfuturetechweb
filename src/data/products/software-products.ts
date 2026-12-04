@@ -37,7 +37,7 @@ export const softwareProducts: readonly SoftwareProduct[] = [
     slug: "kft-configurator",
     title: "KFT Configurator",
     description: "Configure, calibrate, and tune flight controllers from one desktop application.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB908Bq93O7DVOowDOkrMyB9rzB2JrBxdtjJsuuSOMpgi0zF3vmJunJ0ko-Tvu-jTk9PNs-jtOW7b4ty10zW528-11LcnpXT6aoz2GaCQ8QsjHt2L2_FjbDHrIjz4VUFLH08IR2c9xSEFv-k9Imre2EIyQlKLZd0--hm2TTFIZRqZAZiUTk25H4bv1nsC5l5niez0GALsVUULERh1SSI64GdfQnPWbvTNfzKFvm9P93",
+    image: "/images/home/software/kft-configurator-parameter-list.webp",
     overview: "KFT Configurator is a desktop tool for setting up and fine-tuning drone flight controllers. Use it to program the controller, calibrate hardware and review settings before flight.",
     download: "https://apps.microsoft.com/detail/9nwr06bd6cq4",
     specifications: [["Platform", "Windows"]],
@@ -67,7 +67,7 @@ export const softwareProducts: readonly SoftwareProduct[] = [
     slug: "custom-gcs-support",
     title: "Custom GCS Support",
     description: "Adapt the Ground Control Station to your workflows and payloads.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDXfRmOuYuP197CLBcWfBE2RjLoCdN7sAQYHh7N_JYdwb3D96d9wO3AdaWt3LG7p_OOpAiukyq2TE1S1xqge6jzDVsvyr4r4pM-mIrPolMDy_7tXr1I7YBGYPJglDm9QQDs4cgCS6K7NtjP2TLrBJ9nf-0QUym745UOpqBkrVfVIrkK0QkkAD4OefNkWbkUtBxMMPE-MfocJaSvUaebjUqgA9lxPbEPUOBWXnec5jxo",
+    image: "/images/home/software/custom-gcs-support-flight-view.webp",
     overview: "Work with Kapil Future Tech to adapt the Ground Control Station to your aircraft, payload and operator workflow. Contact us to discuss the interface changes or integration support you need.",
     capabilities: [
       ["Workflow customization", "Adapt the Ground Control Station interface to operator needs."],
