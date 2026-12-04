@@ -106,4 +106,14 @@ export const galleryImages = [
     description: "Visitors examine the equipment together at the display table.",
     image: `${expoPhotoPath}/equipment-display-discussion.webp`,
   },
+  {
+    title: "KFT drone and avionics display",
+    description: "KFT flight controller kits on display alongside a fixed-wing airframe and an FPV frame.",
+    image: `${expoPhotoPath}/kft-drone-and-avionics-display.webp`,
+  },
+  {
+    title: "KFT team at the UAV combo booth",
+    description: "A group portrait in front of the KFT FC-V7 and AGRI-V7 booth displays.",
+    image: `${expoPhotoPath}/kft-team-at-uav-combo-booth.webp`,
+  },
 ] as const;
