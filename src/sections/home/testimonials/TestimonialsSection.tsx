@@ -17,18 +17,18 @@ export default function TestimonialsSection() {
         </header>
         <div id="testimonial-quotes" className={styles.quotes} aria-live={rotating ? "off" : "polite"}>
           {testimonials.map((item, index) => (
-            <TestimonialCard key={item.company} {...item} active={index === active} />
+            <TestimonialCard key={item.quote} {...item} active={index === active} />
           ))}
         </div>
         <div className={styles.controls} role="group" aria-label="Browse testimonials">
           <button type="button" aria-label="Previous testimonial" aria-controls="testimonial-quotes" onClick={() => move(-1)}>←</button>
           <button type="button" aria-label="Next testimonial" aria-controls="testimonial-quotes" onClick={() => move(1)}>→</button>
           <div className={styles.dots}>
-            {testimonials.map(({ company }, index) => (
+            {testimonials.map(({ quote, role }, index) => (
               <button
-                key={company}
+                key={quote}
                 type="button"
-                aria-label={`Show testimonial from ${company}`}
+                aria-label={`Show testimonial from ${role}`}
                 aria-pressed={index === active}
                 aria-controls="testimonial-quotes"
                 onClick={() => setActive(index)}
