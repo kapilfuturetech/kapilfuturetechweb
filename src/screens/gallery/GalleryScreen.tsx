@@ -42,7 +42,6 @@ export default function GalleryScreen() {
                       sizes={`(max-width: 575px) 94vw, (max-width: 991px) 46vw, ${wide ? "780px" : "390px"}`}
                     />
                   </span>
-                  <span className={styles.tileTitle}>{photo.title}</span>
                 </button>
               </li>
             );
@@ -52,7 +51,7 @@ export default function GalleryScreen() {
       <dialog
         ref={lightbox}
         className={styles.lightbox}
-        aria-labelledby="gallery-photo-title"
+        aria-label="Gallery photo viewer"
         onClose={() => setActive(null)}
         onKeyDown={(event) => {
           if (galleryImages.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
@@ -62,15 +61,9 @@ export default function GalleryScreen() {
       >
         <button type="button" className={styles.close} aria-label="Close photo" onClick={() => lightbox.current?.close()}>×</button>
         {selected && (
-          <figure aria-live="polite">
-            <div className={styles.preview}>
-              <Image src={selected.image} alt={selected.title} fill sizes="(max-width: 864px) 94vw, 864px" />
-            </div>
-            <figcaption className={styles.caption}>
-              <h2 id="gallery-photo-title">{selected.title}</h2>
-              <p>{selected.description}</p>
-            </figcaption>
-          </figure>
+          <div className={styles.preview} aria-live="polite">
+            <Image src={selected.image} alt={selected.description} fill sizes="(max-width: 864px) 94vw, 864px" />
+          </div>
         )}
         {galleryImages.length > 1 && (
           <div className={styles.controls} role="group" aria-label="Browse photos">
