@@ -13,8 +13,8 @@ export default function ReliabilityCard() {
       </div>
       <div className={styles.visual}>
         <Image
-          src="/images/home/hero/agriv7.png"
-          alt="KFT AGRI-V7 flight controller kit and avionics accessories"
+          src="/images/products/kft-avionics-product-render.webp"
+          alt="KFT flight controller, GNSS antenna, and avionics accessories"
           fill
           sizes="(min-width: 992px) 540px, 90vw"
         />
