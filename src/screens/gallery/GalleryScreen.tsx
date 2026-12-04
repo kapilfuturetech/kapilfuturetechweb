@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { galleryImages } from "@/data/gallery/gallery-images";
 import styles from "@/styles/gallery/gallery-grid/gallery-grid.module.css";
 
-const categories = ["All photos", "Booth", "Demonstrations", "Team"] as const;
+const categories = ["All photos", "Booth", "Team"] as const;
 type Category = (typeof categories)[number];
 
 export default function GalleryScreen() {
@@ -29,7 +29,7 @@ export default function GalleryScreen() {
       <header className={styles.hero}>
         <div className="container-xl">
           <h1>Gallery</h1>
-          <p>See the KFT team, exhibition booth, and UAV avionics demonstrations from the expo.</p>
+          <p>See the KFT team, booth, and visitors at the expo.</p>
         </div>
       </header>
       <div className={`container-xl ${styles.content}`}>
@@ -50,7 +50,7 @@ export default function GalleryScreen() {
         </div>
         <ul className={styles.grid} aria-label={category}>
           {visiblePhotos.map((photo, index) => {
-            const wide = category === "All photos" && (index === 0 || index === 3 || index === 7);
+            const wide = category === "All photos" && index === 0;
             return (
               <li key={photo.image} className={styles.tile} data-wide={wide || undefined}>
                 <button type="button" onClick={() => openPhoto(index)} aria-label={`Enlarge ${photo.title}`}>
