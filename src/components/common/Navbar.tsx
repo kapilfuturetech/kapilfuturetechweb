@@ -149,9 +149,20 @@ export default function Navbar() {
                 <li key={href}>
                   <Link
                     href={href}
+                    scroll={href !== "/about-us"}
                     className={current ? styles.active : undefined}
                     aria-current={current ? "page" : undefined}
                     onClick={closeNavigation}
+                    onNavigate={(event) => {
+                      if (href !== "/about-us") return;
+
+                      const section = document.getElementById("reliability");
+                      if (!section) return;
+
+                      event.preventDefault();
+                      if (!current) window.history.pushState(null, "", href);
+                      section.scrollIntoView();
+                    }}
                   >
                     {label}
                   </Link>
