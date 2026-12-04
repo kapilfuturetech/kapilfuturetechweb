@@ -54,11 +54,6 @@
   background: radial-gradient(ellipse at 50% 35%, #f8fbff, #dce7fa 75%);
 }
 
-.strip img[src^="/images/"] {
-  object-fit: contain;
-  padding: clamp(.85rem, 2vw, 1.5rem);
-}
-
 @media (min-width: 768px) {
   .strip {
     grid-auto-columns: minmax(18rem, 36%);
