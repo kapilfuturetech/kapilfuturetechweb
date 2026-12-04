@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import GalleryPreviewCard from "@/components/home/manufacturing/GalleryPreviewCard";
 import styles from "@/styles/home/manufacturing/manufacturing.module.css";
 
 type GalleryImage = { title: string; description: string; image: string };
 
-function GalleryRow({ images, direction, label, paused }: {
+function GalleryRow({ images, direction, label }: {
   images: readonly GalleryImage[];
   direction: -1 | 1;
   label: string;
-  paused: boolean;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const repeatStart = useRef<HTMLLIElement>(null);
@@ -19,7 +18,7 @@ function GalleryRow({ images, direction, label, paused }: {
   useEffect(() => {
     const scroller = viewport.current;
     const repeat = repeatStart.current;
-    if (paused || !scroller || !repeat) return;
+    if (!scroller || !repeat) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const canHover = window.matchMedia("(hover: hover)");
@@ -46,7 +45,7 @@ function GalleryRow({ images, direction, label, paused }: {
 
     frame = window.requestAnimationFrame(move);
     return () => window.cancelAnimationFrame(frame);
-  }, [direction, paused]);
+  }, [direction]);
 
   return (
     <div
@@ -82,18 +81,12 @@ function GalleryRow({ images, direction, label, paused }: {
 }
 
 export default function GalleryStrip({ images }: { images: readonly GalleryImage[] }) {
-  const [paused, setPaused] = useState(false);
   const midpoint = Math.ceil(images.length / 2);
 
   return (
-    <>
-      <button type="button" className={styles.motionToggle} onClick={() => setPaused((value) => !value)}>
-        {paused ? "Resume scrolling" : "Pause scrolling"}
-      </button>
-      <div className={styles.rows}>
-        <GalleryRow images={images.slice(0, midpoint)} direction={-1} label="First row of gallery photos" paused={paused} />
-        <GalleryRow images={images.slice(midpoint)} direction={1} label="Second row of gallery photos" paused={paused} />
-      </div>
-    </>
+    <div className={styles.rows}>
+      <GalleryRow images={images.slice(0, midpoint)} direction={-1} label="First row of gallery photos" />
+      <GalleryRow images={images.slice(midpoint)} direction={1} label="Second row of gallery photos" />
+    </div>
   );
 }

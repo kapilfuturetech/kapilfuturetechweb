@@ -16,18 +16,6 @@
   object-position: center 42%;
 }
 
-.motionToggle {
-  margin-bottom: .45rem;
-  border: 1px solid #b9c9e7;
-  border-radius: .5rem;
-  padding: .45rem .75rem;
-  background: #fff;
-  color: #15265e;
-  font-size: .875rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .rows {
   display: grid;
   gap: .45rem;
@@ -44,8 +32,7 @@
   display: none;
 }
 
-.scrollArea:focus-visible,
-.motionToggle:focus-visible {
+.scrollArea:focus-visible {
   outline: 2px solid #3154a5;
   outline-offset: 4px;
 }
@@ -73,8 +60,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .repeat,
-  .motionToggle {
+  .repeat {
     display: none;
   }
 }
