@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const pageMetadata = {
   home: {
-    title: "Kapil Future Tech – KFT Home",
+    title: "Kapil Future Tech | Technology Solutions",
     description: "Kapil Future Tech (KFT) delivers Made-in-India UAV avionics, flight controllers, navigation systems and custom Ground Control Stations for industrial, agriculture and defense drones.",
   },
   hardware: {
