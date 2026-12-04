@@ -8,8 +8,8 @@ function subscribeToMotionPreference(onChange: () => void) {
   return () => preference.removeEventListener("change", onChange);
 }
 
-export function useCarouselRotation(slideCount: number, delay: number) {
-  const carousel = useRef<HTMLElement>(null);
+export function useCarouselRotation<T extends HTMLElement = HTMLElement>(slideCount: number, delay: number) {
+  const slides = useRef<T>(null);
   const [active, setActive] = useState(0);
   const reducedMotion = useSyncExternalStore(
     subscribeToMotionPreference,
@@ -22,7 +22,7 @@ export function useCarouselRotation(slideCount: number, delay: number) {
     if (!rotating) return;
 
     const timer = window.setInterval(() => {
-      if (document.hidden || carousel.current?.matches(":hover, :focus-within")) return;
+      if (document.hidden || slides.current?.matches(":hover, :focus-within")) return;
       setActive((index) => (index + 1) % slideCount);
     }, delay);
     return () => window.clearInterval(timer);
@@ -32,5 +32,5 @@ export function useCarouselRotation(slideCount: number, delay: number) {
     if (slideCount > 1) setActive((index) => (index + offset + slideCount) % slideCount);
   }
 
-  return { carousel, active, setActive, move, rotating };
+  return { carousel: slides, active, setActive, move, rotating };
 }

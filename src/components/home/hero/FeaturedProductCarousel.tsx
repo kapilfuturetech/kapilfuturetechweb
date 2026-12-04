@@ -15,11 +15,11 @@ type FeaturedProduct = {
 };
 
 export default function FeaturedProductCarousel({ products }: { products: readonly FeaturedProduct[] }) {
-  const { carousel, active, setActive, move, rotating } = useCarouselRotation(products.length, 6000);
+  const { carousel: slides, active, setActive, move, rotating } = useCarouselRotation<HTMLDivElement>(products.length, 6000);
 
   return (
-    <section ref={carousel} id="featured-products" className={styles.carousel} aria-label="Product carousel">
-      <div className={styles.slides} aria-live={rotating ? "off" : "polite"} aria-atomic="true">
+    <section id="featured-products" className={styles.carousel} aria-label="Product carousel">
+      <div ref={slides} className={styles.slides} aria-live={rotating ? "off" : "polite"} aria-atomic="true">
         {products.map((product, index) => (
           <article key={product.slug} className={styles.card} inert={index !== active}>
             <div className={styles.cardHeader}>
