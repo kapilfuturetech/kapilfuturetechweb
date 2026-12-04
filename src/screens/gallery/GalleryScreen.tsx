@@ -24,13 +24,13 @@ export default function GalleryScreen() {
       <header className={styles.hero}>
         <div className="container-xl">
           <h1>Gallery</h1>
-          <p>See the KFT team, booth, and visitors at the expo.</p>
+          <p>See the KFT team, booth, visitors, and avionics demonstrations at the expo.</p>
         </div>
       </header>
       <div className={`container-xl ${styles.content}`}>
         <ul className={styles.grid} aria-label="Gallery photos">
           {galleryImages.map((photo, index) => {
-            const wide = index === 0;
+            const wide = index === 0 || index === 3;
             return (
               <li key={photo.image} className={styles.tile} data-wide={wide || undefined}>
                 <button type="button" onClick={() => openPhoto(index)} aria-label={`Enlarge ${photo.title}`}>

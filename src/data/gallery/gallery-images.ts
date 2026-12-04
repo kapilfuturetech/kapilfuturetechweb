@@ -17,6 +17,11 @@ export const galleryImages = [
     image: `${expoPhotoPath}/visitors-at-kft-stand.webp`,
   },
   {
+    title: "Avionics demonstration",
+    description: "The KFT team walks a visitor through the avionics on display.",
+    image: `${expoPhotoPath}/avionics-demo-at-kft-booth.webp`,
+  },
+  {
     title: "Conversation at the KFT booth",
     description: "Visitors speak with the KFT team at the exhibition.",
     image: `${expoPhotoPath}/conversation-at-kft-booth.webp`,
@@ -30,5 +35,20 @@ export const galleryImages = [
     title: "KFT team at the exhibition stand",
     description: "The team pictured beneath the Kapil Future Tech booth sign.",
     image: `${expoPhotoPath}/kft-team-at-exhibition-stand.webp`,
+  },
+  {
+    title: "Avionics exhibit overview",
+    description: "Flight hardware on display at the KFT stand.",
+    image: `${expoPhotoPath}/avionics-exhibit-overview.webp`,
+  },
+  {
+    title: "UAV avionics discussion",
+    description: "A KFT team member speaks with a visitor beside the avionics display.",
+    image: `${expoPhotoPath}/uav-avionics-discussion.webp`,
+  },
+  {
+    title: "Hands-on product demonstration",
+    description: "Visitors take a closer look at the products on the display table.",
+    image: `${expoPhotoPath}/hands-on-product-demonstration.webp`,
   },
 ] as const;
