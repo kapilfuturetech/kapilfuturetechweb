@@ -1,8 +1,8 @@
 import { brochureProducts } from "./brochure-products";
 
 export const hardwareProducts = [
-  { slug: "agri-v7-combo", name: "KFT Agri-V7 Combo", image: "/images/home/hero/agriv7.png", description: "Flight management system for precision agriculture and automated crop spraying.", features: ["Redundant sensors", "Multi-GNSS navigation"] },
-  { slug: "fc-v7-combo", name: "KFT FC-V7 Combo", image: "/images/home/hero/fcv7.jpeg", description: "Integrated flight management system for professional UAV platforms.", features: ["Integrated flight management"] },
+  { slug: "agri-v7-combo", name: "KFT Agri-V7 Combo", image: "/images/products/kft-agri-v7-combo-platform.webp", description: "Flight management system for precision agriculture and automated crop spraying.", features: ["Redundant sensors", "Multi-GNSS navigation"] },
+  { slug: "fc-v7-combo", name: "KFT FC-V7 Combo", image: "/images/products/kft-fc-v7-combo-platform.webp", description: "Integrated flight management system for professional UAV platforms.", features: ["Integrated flight management"] },
   brochureProducts["agri-v7"],
   brochureProducts["fc-v7"],
   {
